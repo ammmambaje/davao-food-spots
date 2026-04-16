@@ -3,6 +3,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
 import '../screens/dashboard_screen.dart';
+import 'register_screen.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -43,8 +44,6 @@ class _LoginScreenState
         ),
       );
     } catch (e) {
-      if (!mounted) return;
-
       ScaffoldMessenger.of(context)
           .showSnackBar(
         const SnackBar(
@@ -76,7 +75,6 @@ class _LoginScreenState
     try {
       final googleSignIn = GoogleSignIn();
 
-      /// force account picker
       await googleSignIn.signOut();
 
       final googleUser =
@@ -253,8 +251,30 @@ class _LoginScreenState
                           ),
                         ),
 
-                        const SizedBox(
-                            height: 10),
+                        const SizedBox(height: 10),
+
+                        /// NAVIGATE TO REGISTER
+                        SizedBox(
+                          width:
+                              double.infinity,
+                          height: 50,
+                          child:
+                              OutlinedButton(
+                            onPressed: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (_) =>
+                                      const RegisterScreen(),
+                                ),
+                              );
+                            },
+                            child: const Text(
+                                "Create Account"),
+                          ),
+                        ),
+
+                        const SizedBox(height: 10),
 
                         SizedBox(
                           width:
@@ -271,8 +291,7 @@ class _LoginScreenState
                           ),
                         ),
 
-                        const SizedBox(
-                            height: 10),
+                        const SizedBox(height: 10),
 
                         SizedBox(
                           width:
