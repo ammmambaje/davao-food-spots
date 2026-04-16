@@ -32,6 +32,14 @@ migrate_working_dir/
 .pub/
 /build/
 /coverage/
+.packages
+pubspec.lock
+android/.gradle/
+android/app/build/
+ios/Pods/
+.vscode/
+.env
+.env.*
 
 # Symbolication related
 app.*.symbols
